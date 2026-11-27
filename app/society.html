@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Society — NusaData, Indonesia</title>
+    <meta name="description" content="Life expectancy, internet use, poverty, forest area, health and education spending, and adult literacy in Indonesia, from World Bank World Development Indicators." />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script>
+      try {
+        var saved = localStorage.getItem('nusadata.theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+      } catch (error) {
+        /* no storage: the light theme stays */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the figures</a>
+
+    <div class="rail">
+      <a class="wordmark" href="./index.html">
+        <span class="wordmark-name">Nusa<em>Data</em></span>
+        <span class="wordmark-sub">Indonesia &middot; IDN</span>
+      </a>
+      <nav class="rail-nav" aria-label="Sections">
+        <a href="./index.html"><span class="nav-index">01</span>Overview</a>
+        <a href="./population.html"><span class="nav-index">02</span>Population</a>
+        <a href="./economy.html"><span class="nav-index">03</span>Economy</a>
+        <a href="./society.html" aria-current="page"><span class="nav-index">04</span>Society</a>
+        <a href="./sources.html"><span class="nav-index">05</span>Sources</a>
+      </nav>
+      <div class="rail-foot">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <span class="glyph" aria-hidden="true">&#9680;</span><span data-theme-label>Dark theme</span>
+        </button>
+        <p>World Bank WDI<br />retrieved 27 Nov 2026</p>
+      </div>
+    </div>
+
+    <main id="main">
+      <header class="hero">
+        <p class="eyebrow">04 &middot; Society</p>
+        <h1>Health, schooling and <span class="thin">the everyday</span></h1>
+        <p class="lede">How long Indonesians live, how many are online, how many are poor, and what the state spends on both health and schools.</p>
+        <div class="chart-head" style="margin-top: 18px">
+          <p class="stamp">Charts on this page share one year range. Tables keep every year.</p>
+          <div id="page-range"></div>
+        </div>
+      </header>
+
+      <section aria-label="Society at a glance">
+        <div class="stat-line" id="society-facts"></div>
+      </section>
+
+      <article class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Life expectancy at birth</h2>
+            <p class="chart-sub">
+              Years a newborn would live under current mortality patterns. The dip in 2020&ndash;2021 is the pandemic.
+            </p>
+          </div>
+        </div>
+        <div class="chart-host" id="life-chart"></div>
+        <p class="chart-source" id="life-source">World Bank, WDI &middot; SP.DYN.LE00.IN</p>
+      </article>
+
+      <div class="chart-grid-2">
+        <article class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h2 class="chart-title">People using the internet</h2>
+              <p class="chart-sub">Share of the population that used the internet in the last three months.</p>
+            </div>
+          </div>
+          <div class="chart-host" id="internet-chart"></div>
+          <p class="chart-source" id="internet-source">World Bank, WDI &middot; IT.NET.USER.ZS</p>
+        </article>
+
+        <article class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h2 class="chart-title">Poverty headcount</h2>
+              <p class="chart-sub">Share of people below the international poverty line, 2021 PPP terms.</p>
+            </div>
+          </div>
+          <div class="chart-host" id="poverty-chart"></div>
+          <p class="chart-source" id="poverty-source">World Bank, WDI &middot; SI.POV.DDAY</p>
+        </article>
+      </div>
+
+      <div class="chart-grid-2">
+        <article class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h2 class="chart-title">Forest area</h2>
+              <p class="chart-sub">Forest as a share of land area; the series has run near half the country.</p>
+            </div>
+          </div>
+          <div class="chart-host" id="forest-chart"></div>
+          <p class="chart-source" id="forest-source">World Bank, WDI &middot; AG.LND.FRST.ZS</p>
+        </article>
+
+        <article class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h2 class="chart-title">Health spending</h2>
+              <p class="chart-sub">Current health expenditure as a share of GDP, public and private together.</p>
+            </div>
+          </div>
+          <div class="chart-host" id="health-chart"></div>
+          <p class="chart-source" id="health-source">World Bank, WDI &middot; SH.XPD.CHEX.GD.ZS</p>
+        </article>
+      </div>
+
+      <article class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Government spending on education</h2>
+            <p class="chart-sub">
+              Education expenditure as a share of GDP. This series is the sparsest on the site; read it with its source
+              years, not as a smooth trend.
+            </p>
+          </div>
+        </div>
+        <div class="chart-host" id="education-chart"></div>
+        <p class="chart-source" id="education-source">World Bank, WDI &middot; SE.XPD.TOTL.GD.ZS</p>
+      </article>
+
+      <section aria-labelledby="literacy-title">
+        <h2 id="literacy-title">Adult literacy, survey by survey</h2>
+        <p class="section-note">
+          Literacy is measured by survey, so the World Bank has five observations for Indonesia between 2014 and 2020 and
+          none after. The card below shows every one of them, and the years in between are gaps in the data, not
+          zeroes.
+        </p>
+        <div class="card">
+          <div class="stat-line" id="literacy-stat" style="border-top: 0; padding-top: 0; margin-top: 0"></div>
+          <div class="table-wrap" id="literacy-table"></div>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <span>NusaData &middot; Society</span>
+        <span>Figures: World Bank, World Development Indicators, retrieved 27 Nov 2026</span>
+        <a href="./sources.html">Method and caveats</a>
+      </footer>
+    </main>
+
+    <script type="module">
+      import('./js/page-society.js').then((page) => page.renderSocietyPage());
+    </script>
+  </body>
+</html>

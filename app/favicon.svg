@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="NusaData">
+  <!-- The site's mark: a navy tile, a rising teal series, an amber last point. Drawn here rather than
+       fetched, so the icon is one more file under app/ and costs no request off-origin. -->
+  <rect width="32" height="32" rx="7" fill="#08141f" />
+  <path d="M6 23.5 L12 19 L17 21 L21 13.5 L26 9.5" fill="none" stroke="#0d6663" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="26" cy="9.5" r="2.6" fill="#e2a03f" />
+</svg>

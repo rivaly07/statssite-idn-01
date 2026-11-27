@@ -1,0 +1,6 @@
+[
+  { "file": "1-overview.jpg", "path": "./index.html", "viewport": { "width": 1160, "height": 1280 } },
+  { "file": "2-population.jpg", "path": "./population.html", "viewport": { "width": 1280, "height": 1024 } },
+  { "file": "3-economy.jpg", "path": "./economy.html", "viewport": { "width": 1280, "height": 1024 } },
+  { "file": "4-phone.jpg", "path": "./index.html", "viewport": { "width": 390, "height": 844 } }
+]

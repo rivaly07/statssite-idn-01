@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>NusaData — Indonesia's population, economy and society in World Bank figures</title>
+    <meta
+      name="description"
+      content="Indonesia in real World Bank World Development Indicators: population, GDP, prices, poverty, health and education, 2013 to 2025, with every figure sourced and dated."
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script>
+      // Paint the stored (or system) theme before the stylesheet does, so a dark-theme reader never
+      // sees a white flash. theme.js owns the toggle; this only sets the attribute early.
+      try {
+        var saved = localStorage.getItem('nusadata.theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+      } catch (error) {
+        /* no storage: the light theme stays */
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the figures</a>
+
+    <div class="rail">
+      <a class="wordmark" href="./index.html">
+        <span class="wordmark-name">Nusa<em>Data</em></span>
+        <span class="wordmark-sub">Indonesia &middot; IDN</span>
+      </a>
+      <nav class="rail-nav" aria-label="Sections">
+        <a href="./index.html" aria-current="page"><span class="nav-index">01</span>Overview</a>
+        <a href="./population.html"><span class="nav-index">02</span>Population</a>
+        <a href="./economy.html"><span class="nav-index">03</span>Economy</a>
+        <a href="./society.html"><span class="nav-index">04</span>Society</a>
+        <a href="./sources.html"><span class="nav-index">05</span>Sources</a>
+      </nav>
+      <div class="rail-foot">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+          <span class="glyph" aria-hidden="true">&#9680;</span><span data-theme-label>Dark theme</span>
+        </button>
+        <p>World Bank WDI<br />retrieved 27 Nov 2026</p>
+      </div>
+    </div>
+
+    <main id="main">
+      <header class="hero">
+        <p class="eyebrow">Indonesia &middot; 17,500 islands &middot; IDN</p>
+        <h1>Indonesia, <span class="thin">counted.</span></h1>
+        <p class="lede">A country of 285 million people, a $1.45 trillion economy, and the numbers behind both.</p>
+        <p class="stamp">
+          Every figure here is <strong>World Bank, World Development Indicators</strong>, retrieved
+          <strong>27 November 2026</strong>, and carries its own year.
+        </p>
+      </header>
+
+      <section aria-labelledby="key-figures-title">
+        <h2 id="key-figures-title">Four figures to start with</h2>
+        <p class="section-note">
+          The headline numbers for 2025, with life expectancy on its latest available year. Each card names the
+          indicator and the year it belongs to.
+        </p>
+        <div class="kpi-grid" id="kpi-grid"></div>
+      </section>
+
+      <section aria-labelledby="population-title">
+        <h2 id="population-title">Population, 2013&ndash;2025</h2>
+        <p class="section-note" id="population-sentence"></p>
+        <article class="card chart-card">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title">Total population</h3>
+              <p class="chart-sub">People living in Indonesia, World Bank mid-year estimates.</p>
+            </div>
+            <div id="population-range"></div>
+          </div>
+          <div class="chart-host" id="population-chart"></div>
+          <p class="chart-source">Source: World Bank, World Development Indicators &middot; SP.POP.TOTL</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="change-title">
+        <h2 id="change-title">What changed since 2013</h2>
+        <p class="section-note">Three measures of the same twelve years, each computed from the two end years of its series.</p>
+        <div class="delta-strip" id="change-strip"></div>
+      </section>
+
+      <section aria-labelledby="themes-title">
+        <h2 id="themes-title">Explore by theme</h2>
+        <p class="section-note">
+          Four pages, sixteen indicators: who Indonesia is, what it produces, and how its people live.
+        </p>
+        <div class="theme-grid">
+          <a class="theme-card" href="./population.html">
+            <h3>Population &amp; settlement</h3>
+            <p>Growth, urban share, density and the year-by-year change behind them.</p>
+            <span class="theme-stat" data-theme-stat="population"></span>
+            <span class="go">Population &rarr;</span>
+          </a>
+          <a class="theme-card" href="./economy.html">
+            <h3>Economy</h3>
+            <p>Output, output per person, growth, inflation, unemployment and openness.</p>
+            <span class="theme-stat" data-theme-stat="economy"></span>
+            <span class="go">Economy &rarr;</span>
+          </a>
+          <a class="theme-card" href="./society.html">
+            <h3>Society</h3>
+            <p>Life expectancy, internet use, poverty, forests, and spending on health and schools.</p>
+            <span class="theme-stat" data-theme-stat="society"></span>
+            <span class="go">Society &rarr;</span>
+          </a>
+          <a class="theme-card" href="./sources.html">
+            <h3>Sources &amp; method</h3>
+            <p>All sixteen indicators with their codes, units, years available and caveats.</p>
+            <span class="theme-stat" data-theme-stat="sources"></span>
+            <span class="go">Sources &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <span>NusaData &middot; Indonesia</span>
+        <span>Figures: World Bank, World Development Indicators, retrieved 27 Nov 2026</span>
+        <a href="./sources.html">Method and caveats</a>
+      </footer>
+    </main>
+
+    <script type="module">
+      import('./js/page-overview.js').then((page) => page.renderOverviewPage());
+    </script>
+  </body>
+</html>
