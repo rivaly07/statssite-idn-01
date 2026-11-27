@@ -1,6 +1,7 @@
 // NusaData's hand-in program. It copies the site (app/) and its four screenshots (screenshots/) from
 // this directory into the output directory, then writes dossier.json beside them with the vendored
-// builder, so the judge reads one file holding the first load, the source and the shots.
+// builder, so the judge reads one file holding the first load, the source and the shots. Five pages,
+// hand-drawn SVG charts.
 //
 // Node 22 with --experimental-strip-types runs this as-is. Its only import outside node: is
 // vendor/makefun-frontend.ts, which stays byte-identical to the kit's copy: the scorer writes its own

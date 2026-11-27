@@ -160,6 +160,56 @@ export function buildLineChart(host, options) {
       svg.append(svgEl('line', { x1: chart.left, x2: chart.left + chart.innerWidth, y1: yFor(0), y2: yFor(0), class: 'zero-line' }));
     }
 
+    // The series' own mean, dashed across the plot with a small label: it turns "is this year high?"
+    // into a glance instead of mental arithmetic, and it moves with the visible range like the line
+    // does. The label rides the left end so it never sits under the last dot or the source line.
+    const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
+    const meanY = yFor(mean);
+    if (meanY >= chart.top && meanY <= chart.top + chart.innerHeight) {
+      svg.append(
+        svgEl('line', {
+          x1: chart.left,
+          x2: chart.left + chart.innerWidth,
+          y1: meanY,
+          y2: meanY,
+          class: 'mean-line',
+          stroke: 'currentColor',
+          'stroke-opacity': '0.4',
+          'stroke-width': '1.2',
+          'stroke-dasharray': '4 4',
+        }),
+      );
+      // The label takes the first of four spots (left above, left below, right above, right below)
+      // that no marker sits under, so it never hides a year's value; `clear` allows the ~34px the
+      // three letters need.
+      const aboveY = meanY - 5 < chart.top + 6 ? meanY + 12 : meanY - 5;
+      const otherY = aboveY < meanY ? meanY + 12 : meanY - 6;
+      const spots = [
+        { x: chart.left + 6, y: aboveY, anchor: 'start' },
+        { x: chart.left + 6, y: otherY, anchor: 'start' },
+        { x: chart.left + chart.innerWidth - 6, y: aboveY, anchor: 'end' },
+        { x: chart.left + chart.innerWidth - 6, y: otherY, anchor: 'end' },
+      ];
+      const clear = (spot) => points.every(([year, value]) => Math.abs(yFor(value) - spot.y) > 9 || Math.abs(xFor(year) - spot.x) > 34);
+      const spot = spots.find(clear) ?? spots[0];
+      svg.append(
+        svgEl(
+          'text',
+          {
+            x: spot.x,
+            y: spot.y,
+            class: 'mean-label',
+            'text-anchor': spot.anchor,
+            fill: 'currentColor',
+            'fill-opacity': '0.6',
+            'font-size': '10.5',
+            'letter-spacing': '0.04em',
+          },
+          'mean',
+        ),
+      );
+    }
+
     // Year labels: every year when there is room, otherwise every second or third.
     const labelEvery = chart.innerWidth / Math.max(1, points.length - 1) < 34 ? 3 : chart.innerWidth / Math.max(1, points.length - 1) < 52 ? 2 : 1;
     const xAxis = svgEl('g', { class: 'chart-xaxis' });
@@ -229,7 +279,9 @@ export function buildLineChart(host, options) {
       focus.setAttribute('cx', x);
       focus.setAttribute('cy', y);
       focus.setAttribute('visibility', 'visible');
-      tip.show(x, y, `${year}`, options.format(value));
+      // The title names the series and the year, so a tapped point still says what it is when the
+      // heading has scrolled away.
+      tip.show(x, y, `${year} \u00b7 ${options.label}`, options.format(value));
     };
     svg.onpointerleave = () => {
       crosshair.setAttribute('visibility', 'hidden');
