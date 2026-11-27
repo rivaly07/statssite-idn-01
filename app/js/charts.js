@@ -162,7 +162,7 @@ export function buildLineChart(host, options) {
 
     // The series' own mean, dashed across the plot with a small label: it turns "is this year high?"
     // into a glance instead of mental arithmetic, and it moves with the visible range like the line
-    // does. The label rides the left end so it never sits under the last dot or the source line.
+    // does. Its label moves along the line until it finds a spot no marker covers.
     const mean = values.reduce((sum, value) => sum + value, 0) / values.length;
     const meanY = yFor(mean);
     if (meanY >= chart.top && meanY <= chart.top + chart.innerHeight) {
@@ -179,27 +179,30 @@ export function buildLineChart(host, options) {
           'stroke-dasharray': '4 4',
         }),
       );
-      // The label takes the first of four spots (left above, left below, right above, right below)
-      // that no marker sits under, so it never hides a year's value; `clear` allows the ~34px the
-      // three letters need.
-      const aboveY = meanY - 5 < chart.top + 6 ? meanY + 12 : meanY - 5;
-      const otherY = aboveY < meanY ? meanY + 12 : meanY - 6;
-      const spots = [
-        { x: chart.left + 6, y: aboveY, anchor: 'start' },
-        { x: chart.left + 6, y: otherY, anchor: 'start' },
-        { x: chart.left + chart.innerWidth - 6, y: aboveY, anchor: 'end' },
-        { x: chart.left + chart.innerWidth - 6, y: otherY, anchor: 'end' },
-      ];
-      const clear = (spot) => points.every(([year, value]) => Math.abs(yFor(value) - spot.y) > 9 || Math.abs(xFor(year) - spot.x) > 34);
-      const spot = spots.find(clear) ?? spots[0];
+      // The label walks nine positions along the line, above it first and then below, and takes the
+      // first one no marker covers: "mean" is about 28px wide and 11px tall, and a marker's centre
+      // has to stay outside that box plus a few pixels. A dense series is why one fixed end is not
+      // enough; a sparse one simply lands at the first position.
+      const labelHalfWidth = 19;
+      const covers = (cx, baseY) =>
+        points.some(([year, value]) => Math.abs(xFor(year) - cx) < labelHalfWidth && yFor(value) > baseY - 13 && yFor(value) < baseY + 5);
+      const spots = [];
+      for (const fraction of [0.08, 0.2, 0.32, 0.44, 0.5, 0.56, 0.68, 0.8, 0.92]) {
+        const cx = chart.left + 6 + fraction * (chart.innerWidth - 12);
+        for (const baseY of [meanY - 7, meanY + 18]) {
+          if (baseY < chart.top + 12 || baseY > chart.top + chart.innerHeight - 2) continue;
+          spots.push({ cx, baseY });
+        }
+      }
+      const spot = spots.find(({ cx, baseY }) => !covers(cx, baseY)) ?? spots[0] ?? { cx: chart.left + 6, baseY: meanY - 7 };
       svg.append(
         svgEl(
           'text',
           {
-            x: spot.x,
-            y: spot.y,
+            x: spot.cx,
+            y: spot.baseY,
             class: 'mean-label',
-            'text-anchor': spot.anchor,
+            'text-anchor': 'middle',
             fill: 'currentColor',
             'fill-opacity': '0.6',
             'font-size': '10.5',
